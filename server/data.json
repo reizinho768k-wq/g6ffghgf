@@ -1,22 +1,47 @@
 {
-  "id": "cfg_1",
-  "name": "Brasil #0",
-  "ping": "61ms",
-  "protocol": "VLESS",
-  "server": "loadervpn.site",
-  "port": 443,
-  "uuid": "",
-  "sni": "loadervpn.site",
-  "wsPath": "/api/pain/",
-  "host": "loadervpn.site",
-  "network": "ws",
-  "security": "tls",
-  "features": {
-    "aimbot": true,
-    "esp": true,
-    "risk": false,
-    "config": false
+  "config": {
+    "id": "cfg_1",
+    "name": "Brasil #0",
+    "ping": "61ms",
+    "protocol": "VLESS",
+    "server": "loadervpn.site",
+    "port": 443,
+    "uuid": "",
+    "sni": "loadervpn.site",
+    "wsPath": "/api/pain/",
+    "host": "loadervpn.site",
+    "network": "ws",
+    "security": "tls",
+    "features": {
+      "aimbot": true,
+      "aimCollider": false,
+      "aimColliderTarget": "head",
+      "aimLag": false,
+      "scopeFreeze": false,
+      "aimCenter": false,
+      "aimAwm": false,
+      "freeze": false,
+      "autoFreeze": false,
+      "teleportRestore": false,
+      "esp": true,
+      "radar": false,
+      "risk": false,
+      "config": false,
+      "moco": false,
+      "selfYOffset": false,
+      "speedHack": false,
+      "injectPaused": false
+    },
+    "deviceLinked": null,
+    "updatedAt": null
   },
-  "deviceLinked": null,
-  "updatedAt": null
+  "licenses": {
+    "JHX2026": {
+      "key": "JHX2026",
+      "name": "Brasil #0",
+      "expiry": "2027-12-31",
+      "hwid": "69e153fd9c657e45",
+      "device": ""
+    }
+  }
 }
