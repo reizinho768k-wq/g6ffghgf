@@ -3,230 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>LOADER VPN — Painel Happ Proxy</title>
-<link rel="manifest" href="manifest.json">
+<title>Happ — Login</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ==================== PÁGINA INÍCIO ==================== -->
-<div class="page page-home" id="page-home">
-  <header class="bar">
-    <div class="bar-left">
-      <button class="icon-btn" id="btnDrawer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"></path></svg>
-      </button>
-    </div>
-    <div class="brand">
-      <div class="status-dot" id="statusDot"></div>
-      <div>
-        <div class="brand-name">LOADER<span class="accent">VPN</span></div>
-        <div class="brand-sub" id="statusText">Aguardando</div>
-      </div>
-    </div>
-    <div class="bar-right">
-      <button class="icon-btn" id="btnShare">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 6.25a4 4 0 11-7.866 3.656A9 9 0 1020.095 9.25H16zM5 12a1 1 0 11-2 0 1 1 0 012 0zM13.25 5h-3.5a.75.75 0 000 1.5H13.25zM20.25 12h-3.5a.75.75 0 000 1.5H20.25zM8.75 17H5.5a.75.75 0 000 1.5H8.75zM17.25 17h-3.5a.75.75 0 000 1.5H17.25zM15 12a1 1 0 100-2 1 1 0 000 2z"></path></svg>
-      </button>
-      <button class="connect-btn" id="btnConnect">Conectar</button>
-    </div>
-  </header>
+<!-- Barra superior igual à foto 2 -->
+<header class="topbar">
+  <button class="icon-btn" id="btnSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 14.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1.82.33l.06.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+  <div class="topbar-center">
+    <div class="auto-update">Auto atualizar</div>
+    <div class="welcome">Bem-vindo <span class="hl">"Happ"</span></div>
+  </div>
+  <button class="icon-btn add-btn">+</button>
+</header>
 
-  <div class="subline" id="subline">Abra o app para conectar.</div>
+<main class="login-wrap">
+  <!-- Botão power grande (foto 2) -->
+  <div class="power-wrap">
+    <div class="power-ring"></div>
+    <button class="power-btn" id="btnPower">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12.5 10a2.5 2.5 0 0 1 0 5v-3.42a3.42 3.42 0 0 0-2.5-1.58V5h-5v.42a3.42 3.42 0 0 0-2.5 1.58V10a2.5 2.5 0 0 1 0 5v2h10v-2a2.5 2.5 0 0 1 0-5z"></path></svg>
+    </button>
+  </div>
 
-  <!-- métricas: ping, tempo ativo, jogo -->
-  <div class="metrics">
-    <div class="metric card">
-      <div class="metric-label">Ping</div>
-      <div class="metric-value" id="pingVal">-- ms</div>
-    </div>
-    <div class="metric card">
-      <div class="metric-label">Tempo ativo</div>
-      <div class="metric-value" id="timeVal">00:00:00</div>
-    </div>
-    <div class="metric card">
-      <div class="metric-label">Jogo</div>
-      <div class="metric-value" id="gameVal">--</div>
+  <div class="ai-helper">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21v-4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4"></path><path d="M16 3.13A4 4 0 0 1 20.5 7.5H19a2 2 0 0 0 0-4h-3.5A4 4 0 0 1 16 3.13z"></path><path d="M21.5 7.5h-4a2 2 0 0 0-2-2v-4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v3.5a4 4 0 0 0 4 4h3.5a4 4 0 0 0 4-4v-4a2 2 0 0 0-2-1.5V7.5z"></path></svg>
+    <span>AI Helper</span>
+  </div>
+
+  <div class="hwid">
+    HWID: <span id="hwidVal">--:--:--:--:--:--</span> <button class="copy-btn" id="btnCopyHwid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+  </div>
+
+  <p class="notice">Para usar o app, você precisa adicionar um servidor proxy e/ou adicionar uma assinatura à lista de servidores.</p>
+
+  <!-- Login -->
+  <div class="login-card card">
+    <div class="input-row"><span class="ic">🔑</span><input type="text" id="inpKey" placeholder="Chave de licença"></div>
+    <div class="input-row"><span class="ic">📱</span><input type="text" id="inpDevice" placeholder="Dispositivo"></div>
+    <button class="btn-login" id="btnLogin">Entrar</button>
+    <div class="login-err" id="loginErr"></div>
+    <div class="login-links">
+      <a href="#">Criar conta</a> · <a href="#">Esqueci a chave</a> · <a href="#">Suporte</a>
     </div>
   </div>
 
-  <!-- funções: aimbot, esp, risk, config -->
-  <div class="section-title">Funções</div>
-  <div class="funcs">
-    <div class="func-row card">
-      <div class="func-badge">A</div>
-      <div class="func-info">
-        <div class="func-name">Aimbot</div>
-        <div class="func-sub" id="subAimbot">Ativo</div>
-      </div>
-      <label class="switch"><input type="checkbox" id="swAimbot" checked><span class="slider"></span></label>
-    </div>
-    <div class="func-row card">
-      <div class="func-badge">E</div>
-      <div class="func-info">
-        <div class="func-name">ESP</div>
-        <div class="func-sub" id="subEsp">Ativo</div>
-      </div>
-      <label class="switch"><input type="checkbox" id="swEsp" checked><span class="slider"></span></label>
-    </div>
-    <div class="func-row card">
-      <div class="func-badge">R</div>
-      <div class="func-info">
-        <div class="func-name">Risk</div>
-        <div class="func-sub" id="subRisk">Nenhuma ativa</div>
-      </div>
-      <label class="switch"><input type="checkbox" id="swRisk"><span class="slider"></span></label>
-    </div>
-    <div class="func-row card">
-      <div class="func-badge">C</div>
-      <div class="func-info">
-        <div class="func-name">Config</div>
-        <div class="func-sub" id="subConfig">Inativo</div>
-      </div>
-      <label class="switch"><input type="checkbox" id="swConfig"><span class="slider"></span></label>
-    </div>
+  <div class="bottom-actions">
+    <button class="bottom-btn" id="btnClipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Clipboard</span></button>
+    <button class="bottom-btn" id="btnQR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><path d="M3 3h18v18H3z"></path><path d="M8.5 8.5h3v3h-3zM16.5 8.5h3v3h-3zM8.5 16.5h3v3h-3zM12.5 12.5h3v3h-3z"></path></svg><span>QR-Code</span></button>
   </div>
 
-  <!-- botão install config (estilo HappProxy fotos 2/3) -->
-  <div class="install-card card">
-    <div class="install-head">
-      <div class="install-icon">H</div>
-      <div>
-        <div class="install-title">HappProxy</div>
-        <div class="install-sub">Required to connect</div>
-      </div>
-    </div>
-    <button class="btn-install" id="btnInstall">Install Config</button>
-    <p class="install-hint" id="installHint">Abre o HappProxy e importa a configuração</p>
-    <div class="install-fallback" id="installFallback" style="display:none">
-      <div class="fallback-row"><span>Não tem o HappProxy?</span>
-        <a class="fallback-btn" id="btnPlayStore" href="https://play.google.com/store" target="_blank" rel="noopener">Google Play</a>
-        <a class="fallback-btn" id="btnAppStore" href="https://apps.apple.com" target="_blank" rel="noopener">App Store</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- configurações do servidor (site ↔ Happ Proxy) -->
-  <div class="section-title">Servidor proxy</div>
-  <div class="settings-card card">
-    <div class="setting-row">
-      <label>Nome</label>
-      <input type="text" id="setName" value="Brasil #0">
-    </div>
-    <div class="setting-row">
-      <label>Servidor</label>
-      <input type="text" id="setServer" value="loadervpn.site">
-    </div>
-    <div class="setting-row">
-      <label>Porta</label>
-      <input type="text" id="setPort" value="443">
-    </div>
-    <div class="setting-row">
-      <label>UUID</label>
-      <input type="text" id="setUuid" value="">
-    </div>
-    <div class="setting-row">
-      <label>SNI</label>
-      <input type="text" id="setSni" value="loadervpn.site">
-    </div>
-    <div class="setting-row">
-      <label>Caminho WS</label>
-      <input type="text" id="setPath" value="/api/pain/">
-    </div>
-    <div class="setting-row">
-      <label>Host</label>
-      <input type="text" id="setHost" value="loadervpn.site">
-    </div>
-    <div class="setting-row full">
-      <button class="btn-save" id="btnSaveSettings">Salvar configurações</button>
-      <button class="btn-download" id="btnDownloadHpc">Baixar config.hpc</button>
-    </div>
-    <p class="settings-hint" id="settingsHint"></p>
-  </div>
-
-  <div class="spacer"></div>
-</div>
-
-<!-- ==================== PÁGINA AIMBOT ==================== -->
-<div class="page" id="page-aimbot">
-  <header class="bar">
-    <button class="icon-btn nav-back" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"></path><path d="M8 12h14"></path></svg></button>
-    <div class="brand"><div class="status-dot" id="statusDotA"></div><div><div class="brand-name">LOADER<span class="accent">VPN</span></div><div class="brand-sub" id="statusTextA">Aguardando</div></div></div>
-    <button class="connect-btn" id="btnConnectA">Conectar</button>
-  </header>
-  <div class="page-body">
-    <div class="section-title">Aimbot</div>
-    <div class="toggle-card card">
-      <div class="toggle-info"><div class="toggle-name">Aimbot</div><div class="toggle-sub" id="subAimbotA">Ativo</div></div>
-      <label class="switch"><input type="checkbox" id="swAimbotA" checked><span class="slider"></span></label>
-    </div>
-    <div class="soft-note">Alerta de mira ativado no perfil do jogo.</div>
-  </div>
-  <div class="spacer"></div>
-</div>
-
-<!-- ==================== PÁGINA ESP ==================== -->
-<div class="page" id="page-esp">
-  <header class="bar">
-    <button class="icon-btn nav-back" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"></path><path d="M8 12h14"></path></svg></button>
-    <div class="brand"><div class="status-dot" id="statusDotE"></div><div><div class="brand-name">LOADER<span class="accent">VPN</span></div><div class="brand-sub" id="statusTextE">Aguardando</div></div></div>
-    <button class="connect-btn" id="btnConnectE">Conectar</button>
-  </header>
-  <div class="page-body">
-    <div class="section-title">ESP</div>
-    <div class="toggle-card card">
-      <div class="toggle-info"><div class="toggle-name">ESP</div><div class="toggle-sub" id="subEspA">Ativo</div></div>
-      <label class="switch"><input type="checkbox" id="swEspA" checked><span class="slider"></span></label>
-    </div>
-    <div class="soft-note">Caixas e nomes de oponentes renderizados.</div>
-  </div>
-  <div class="spacer"></div>
-</div>
-
-<!-- ==================== PÁGINA RISK ==================== -->
-<div class="page" id="page-risk">
-  <header class="bar">
-    <button class="icon-btn nav-back" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"></path><path d="M8 12h14"></path></svg></button>
-    <div class="brand"><div class="status-dot" id="statusDotR"></div><div><div class="brand-name">LOADER<span class="accent">VPN</span></div><div class="brand-sub" id="statusTextR">Aguardando</div></div></div>
-    <button class="connect-btn" id="btnConnectR">Conectar</button>
-  </header>
-  <div class="page-body">
-    <div class="section-title">Risk</div>
-    <div class="toggle-card card">
-      <div class="toggle-info"><div class="toggle-name">Risk</div><div class="toggle-sub" id="subRiskR">Nenhuma ativa</div></div>
-      <label class="switch"><input type="checkbox" id="swRiskR"><span class="slider"></span></label>
-    </div>
-    <div class="soft-note">Nível de risco de detecção do proxy.</div>
-  </div>
-  <div class="spacer"></div>
-</div>
-
-<!-- ==================== PÁGINA CONFIG ==================== -->
-<div class="page" id="page-config">
-  <header class="bar">
-    <button class="icon-btn nav-back" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"></path><path d="M8 12h14"></path></svg></button>
-    <div class="brand"><div class="status-dot" id="statusDotC"></div><div><div class="brand-name">LOADER<span class="accent">VPN</span></div><div class="brand-sub" id="statusTextC">Aguardando</div></div></div>
-    <button class="connect-btn" id="btnConnectC">Conectar</button>
-  </header>
-  <div class="page-body">
-    <div class="section-title">Config</div>
-    <div class="toggle-card card">
-      <div class="toggle-info"><div class="toggle-name">Config</div><div class="toggle-sub" id="subConfigC">Inativo</div></div>
-      <label class="switch"><input type="checkbox" id="swConfigC"><span class="slider"></span></label>
-    </div>
-    <div class="soft-note">Ajustes gerais do painel e servidor Happ Proxy.</div>
-  </div>
-  <div class="spacer"></div>
-</div>
-
-<!-- ==================== BOTTOMBAR ==================== -->
-<nav class="bottombar">
-  <a class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span class="nav-label">Início</span></a>
-  <a class="nav-item" data-page="aimbot"><span class="nav-icon">🎯</span><span class="nav-label">Aimbot</span></a>
-  <a class="nav-item" data-page="esp"><span class="nav-icon">👁</span><span class="nav-label">ESP</span></a>
-  <a class="nav-item" data-page="risk"><span class="nav-icon">⚠</span><span class="nav-label">Risk</span></a>
-  <a class="nav-item" data-page="config"><span class="nav-icon">⚙</span><span class="nav-label">Config</span></a>
-</nav>
+</main>
 
 <script src="app.js"></script>
 </body>

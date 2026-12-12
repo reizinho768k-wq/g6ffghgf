@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LOADER VPN — Painel Happ Proxy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Topbar igual à foto 3 -->
+<header class="topbar">
+  <button class="icon-btn back-btn" onclick="location.href='index.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"></path><path d="M8 12h14"></path></svg></button>
+  <div class="brand">
+    <div class="brand-name">LOADER<span class="accent">VPN</span></div>
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn" id="btnTheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+    <button class="icon-btn dot-btn"><div class="dot"></div></button>
+    <button class="icon-btn menu-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+  </div>
+</header>
+
+<main class="conn-wrap">
+  <div class="status-card card">
+    <div class="status-row">
+      <div class="status-indicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Aguardando</span>
+      </div>
+      <button class="btn-connect" id="btnConnect">Conectar</button>
+    </div>
+    <p class="status-hint" id="statusHint">Abra o app para conectar.</p>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Ping</div>
+        <div class="metric-value" id="pingVal">-- ms</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Tempo ativo</div>
+        <div class="metric-value" id="timeVal">00:00:00</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Jogo</div>
+        <div class="metric-value" id="gameVal">--</div>
+      </div>
+    </div>
+
+    <div class="section-title">Funções via Happ Proxy</div>
+
+    <!-- ===== AIMBOT ===== -->
+    <div class="cheat-section card">
+      <div class="cheat-head">
+        <div class="cheat-badge">A</div>
+        <div class="cheat-info">
+          <div class="cheat-name">Aimbot</div>
+          <div class="cheat-sub" id="subAimbot">Ativo</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="swAimbot" checked><span class="slider"></span></label>
+      </div>
+      <div class="cheat-body">
+        <div class="aim-target">
+          <div class="aim-label">Alvo</div>
+          <div class="aim-chip selected" data-target="head">Head</div>
+          <div class="aim-chip" data-target="neck">Neck</div>
+          <div class="aim-chip" data-target="chest">Chest</div>
+          <input type="hidden" id="aimTarget" value="head">
+        </div>
+        <div class="aim-row">
+          <label class="switch"><input type="checkbox" id="swAimCollider"><span class="slider"></span></label>
+          <span class="aim-row-label">Aim Collider</span>
+        </div>
+        <div class="aim-row">
+          <label class="switch"><input type="checkbox" id="swAimLag"><span class="slider"></span></label>
+          <span class="aim-row-label">Aim Lag</span>
+        </div>
+        <div class="aim-row">
+          <label class="switch"><input type="checkbox" id="swScopeFreeze"><span class="slider"></span></label>
+          <span class="aim-row-label">Scope Freeze</span>
+        </div>
+        <div class="aim-row">
+          <label class="switch"><input type="checkbox" id="swAimCenter"><span class="slider"></span></label>
+          <span class="aim-row-label">Aim Center</span>
+        </div>
+        <div class="aim-row">
+          <label class="switch"><input type="checkbox" id="swAimAwm"><span class="slider"></span></label>
+          <span class="aim-row-label">Aim AWM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FREEZE ===== -->
+    <div class="cheat-section card">
+      <div class="cheat-head">
+        <div class="cheat-badge">F</div>
+        <div class="cheat-info">
+          <div class="cheat-name">Freeze</div>
+          <div class="cheat-sub" id="subFreeze">Inativo</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="swFreeze"><span class="slider"></span></label>
+      </div>
+      <div class="cheat-body">
+        <div class="aim-row">
+          <label class="switch"><input type="checkbox" id="swAutoFreeze"><span class="slider"></span></label>
+          <span class="aim-row-label">Auto Freeze</span>
+        </div>
+        <div class="aim-row">
+          <label class="switch"><input type="checkbox" id="swTeleportRestore"><span class="slider"></span></label>
+          <span class="aim-row-label">Teleport Restore</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ESP ===== -->
+    <div class="cheat-section card">
+      <div class="cheat-head">
+        <div class="cheat-badge">E</div>
+        <div class="cheat-info">
+          <div class="cheat-name">ESP</div>
+          <div class="cheat-sub" id="subEsp">Ativo</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="swEsp" checked><span class="slider"></span></label>
+      </div>
+      <div class="cheat-body">
+        <div class="esp-grid">
+          <label class="esp-chip"><input type="checkbox" checked><span>Box</span></label>
+          <label class="esp-chip"><input type="checkbox" checked><span>Nome</span></label>
+          <label class="esp-chip"><input type="checkbox"><span>Distância</span></label>
+          <label class="esp-chip"><input type="checkbox"><span>Saúde</span></label>
+          <label class="esp-chip"><input type="checkbox"><span>Esqueleto</span></label>
+          <label class="esp-chip"><input type="checkbox"><span>Linhas</span></label>
+          <label class="esp-chip"><input type="checkbox"><span>Radar</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RISK ===== -->
+    <div class="cheat-section card">
+      <div class="cheat-head">
+        <div class="cheat-badge">R</div>
+        <div class="cheat-info">
+          <div class="cheat-name">Risk</div>
+          <div class="cheat-sub" id="subRisk">Nenhuma ativa</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="swRisk"><span class="slider"></span></label>
+      </div>
+    </div>
+
+    <!-- ===== MOCO ===== -->
+    <div class="cheat-section card">
+      <div class="cheat-head">
+        <div class="cheat-badge">M</div>
+        <div class="cheat-info">
+          <div class="cheat-name">Moco</div>
+          <div class="cheat-sub" id="subMoco">Inativo</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="swMoco"><span class="slider"></span></label>
+      </div>
+      <div class="cheat-body">
+        <div class="aim-row">
+          <label class="switch"><input type="checkbox" id="swSelfYOffset"><span class="slider"></span></label>
+          <span class="aim-row-label">Under Player</span>
+        </div>
+        <div class="aim-row">
+          <label class="switch"><input type="checkbox" id="swSpeedHack"><span class="slider"></span></label>
+          <span class="aim-row-label">Speed Hack</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== INJECT / CONFIG ===== -->
+    <div class="cheat-section card">
+      <div class="cheat-head">
+        <div class="cheat-badge">I</div>
+        <div class="cheat-info">
+          <div class="cheat-name">Injeção / Config</div>
+          <div class="cheat-sub" id="subInject">Inativo</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="swInjectPaused"><span class="slider"></span></label>
+      </div>
+      <div class="cheat-body">
+        <div class="aim-row">
+          <label class="switch"><input type="checkbox" id="swConfigFeature"><span class="slider"></span></label>
+          <span class="aim-row-label">Config Geral</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HAPP PROXY INSTALL ===== -->
+    <div class="install-card card">
+      <div class="install-head">
+        <div class="install-icon">H</div>
+        <div>
+          <div class="install-title">HappProxy</div>
+          <div class="install-sub">Required to connect</div>
+        </div>
+      </div>
+      <button class="btn-install" id="btnInstall">Install Config</button>
+      <p class="install-hint" id="installHint">Abre o HappProxy e importa a configuração</p>
+      <div class="install-fallback" id="installFallback" style="display:none">
+        <div class="fallback-row"><span>Não tem o HappProxy?</span>
+          <a class="fallback-btn" id="btnPlayStore" href="https://play.google.com/store" target="_blank" rel="noopener">Google Play</a>
+          <a class="fallback-btn" id="btnAppStore" href="https://apps.apple.com" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-stop-all" id="btnStopAll">Desativar tudo</button>
+  </div>
+
+  <div class="settings-hint" id="settingsHint"></div>
+</main>
+
+<nav class="bottombar">
+  <a class="nav-item active" onclick="location.href='index2.html'"><span class="nav-icon">🏠</span><span class="nav-label">Início</span></a>
+  <a class="nav-item" onclick="location.href='#aimbot'"><span class="nav-icon">🎯</span><span class="nav-label">Aimbot</span></a>
+  <a class="nav-item" onclick="location.href='#esp'"><span class="nav-icon">👁</span><span class="nav-label">ESP</span></a>
+  <a class="nav-item" onclick="location.href='#risk'"><span class="nav-icon">⚠</span><span class="nav-label">Risk</span></a>
+  <a class="nav-item" onclick="location.href='#config'"><span class="nav-icon">⚙</span><span class="nav-label">Config</span></a>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

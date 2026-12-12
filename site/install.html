@@ -2,84 +2,79 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HappProxy — Instalar Configuração</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #0a0a0c; color: #ededef1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace, "Segoe UI", sans-serif; height: 100%; display: grid; place-items: center; }
-  body { background: #0a0a0c; color: #ededef1; }
-  .card { background: #111114; border: 1px solid #26262c; border-radius: 18px; padding: 26px; width: min(92vw, 420px); text-align: center; }
-  .icon { width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #8b5cf6, #6366f1); color: #fff; font-weight: 900; font-size: 24px; display: grid; place-items: center; margin: 0 auto 14px; }
-  h1 { font-size: 19px; margin-bottom: 6px; }
-  p { font-size: 13px; color: #9a9aa2; margin-bottom: 18px; line-height: 1.5; }
-  .row { display: flex; gap: 10px; margin-bottom: 12px; }
-  button { flex: 1; height: 44px; border: none; border-radius: 12px; font-weight: 800; font-size: 15px; font-family: inherit; cursor: pointer; }
-  .btn-open { background: linear-gradient(135deg, #8b5cf6, #6366f1); color: #fff; }
-  .btn-open:active { opacity: 0.9; }
-  .btn-store { background: transparent; border: 1px solid rgba(46, 230, 107, 0.25); color: #2ee66b; }
-  .btn-store:hover { background: rgba(46, 230, 107, 0.08); }
-  .small { font-size: 11px; color: #5e5e67; margin-top: 16px; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HappProxy — Install Configuration</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="card">
-  <div class="icon">H</div>
-  <h1 id="title">HappProxy</h1>
-  <p id="msg">Abrindo o HappProxy e importando a configuração do site…</p>
-  <div class="row">
-    <button class="btn-open" id="btnOpen">Abrir HappProxy</button>
+
+<header class="topbar">
+  <button class="icon-btn back-btn" onclick="location.href='index2.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"></path><path d="M8 12h14"></path></svg></button>
+  <div class="brand"><div class="brand-name">Happ<span class="accent">Proxy</span></div></div>
+  <button class="icon-btn close-btn" onclick="window.close()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+</header>
+
+<main class="install-wrap">
+  <div class="card install-card">
+    <div class="install-head">
+      <div class="install-icon">H</div>
+      <div>
+        <div class="install-title">HappProxy</div>
+        <div class="install-sub">Required to connect</div>
+      </div>
+    </div>
+
+    <div class="install-body">
+      <div class="setting-row">
+        <label>Servidor</label>
+        <input type="text" id="instServer" readonly value="loadervpn.site">
+      </div>
+      <div class="setting-row">
+        <label>Porta</label>
+        <input type="text" id="instPort" readonly value="443">
+      </div>
+      <div class="setting-row">
+        <label>UUID</label>
+        <input type="text" id="instUuid" readonly value="">
+      </div>
+      <div class="setting-row">
+        <label>SNI</label>
+        <input type="text" id="instSni" readonly value="loadervpn.site">
+      </div>
+      <div class="setting-row">
+        <label>Caminho WS</label>
+        <input type="text" id="instPath" readonly value="/api/pain/">
+      </div>
+      <div class="setting-row">
+        <label>Host</label>
+        <input type="text" id="instHost" readonly value="loadervpn.site">
+      </div>
+    </div>
+
+    <button class="btn-install" id="btnInstall">Install Config</button>
+    <p class="install-hint" id="installHint">Abre o HappProxy e importa a configuração</p>
+
+    <div class="install-fallback" id="installFallback" style="display:none">
+      <div class="fallback-row"><span>Não tem o HappProxy?</span>
+        <a class="fallback-btn" id="btnPlayStore" href="https://play.google.com/store" target="_blank" rel="noopener">Google Play</a>
+        <a class="fallback-btn" id="btnAppStore" href="https://apps.apple.com" target="_blank" rel="noopener">App Store</a>
+      </div>
+    </div>
+
+    <p class="dont-have">DON'T HAVE HAPPROXY?</p>
+    <div class="store-row">
+      <a class="store-btn" id="btnPlayStore2" href="https://play.google.com/store" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path><path d="M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>
+        <span>Google Play</span>
+      </a>
+      <a class="store-btn" id="btnAppStore2" href="https://apps.apple.com" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M12 12L2 17l10 5M12 12L10 7l2 5"></path></svg>
+        <span>App Store</span>
+      </a>
+    </div>
   </div>
-  <div class="row">
-    <a href="https://play.google.com/store/apps/details?id=com.happroxy.app" target="_blank" rel="noopener" class="btn-store">Google Play</a>
-    <a href="https://apps.apple.com" target="_blank" rel="noopener" class="btn-store">App Store</a>
-  </div>
-  <p class="small">Se não abrir, clique em "Abrir HappProxy" ou instale o app e selecione "Install Config" novamente no site.</p>
-</div>
-<script>
-(function () {
-  const qs = new URLSearchParams(location.search);
-  const cfgB64 = qs.get("config");
-  const site = qs.get("site");
-  const scheme = "happproxy";
-  const pkg = "com.happroxy.app";
-  const title = document.getElementById("title");
-  const msg = document.getElementById("msg");
-  const btn = document.getElementById("btnOpen");
+</main>
 
-  let opened = false;
-  let attempts = 0;
-
-  function tryOpen() {
-    attempts++;
-    const params = new URLSearchParams();
-    if (cfgB64) params.set("config", cfgB64);
-    if (site) params.set("site", site);
-    const intent =
-      "intent://install-config?" + params.toString() +
-      "#Intent;scheme=" + scheme + ";package=" + pkg + ";end";
-    const direct = scheme + "://install-config?" + params.toString();
-    window.location.href = intent;
-    setTimeout(() => { if (!opened) window.location.href = direct; }, 300);
-  }
-
-  btn.addEventListener("click", tryOpen);
-  tryOpen();
-
-  // detecta se o app abriu (página fica visível novamente se falhar)
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && attempts > 0 && !opened) {
-      opened = true;
-      title.textContent = "HappProxy";
-      msg.textContent = "Se o HappProxy não abriu, instale o app e tente novamente no site.";
-    }
-  });
-
-  setTimeout(() => {
-    if (!opened) {
-      btn.textContent = "Tentar novamente";
-    }
-  }, 1500);
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
