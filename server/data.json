@@ -1,0 +1,22 @@
+{
+  "id": "cfg_1",
+  "name": "Brasil #0",
+  "ping": "61ms",
+  "protocol": "VLESS",
+  "server": "loadervpn.site",
+  "port": 443,
+  "uuid": "",
+  "sni": "loadervpn.site",
+  "wsPath": "/api/pain/",
+  "host": "loadervpn.site",
+  "network": "ws",
+  "security": "tls",
+  "features": {
+    "aimbot": true,
+    "esp": true,
+    "risk": false,
+    "config": false
+  },
+  "deviceLinked": null,
+  "updatedAt": null
+}
